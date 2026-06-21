@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FRIDAY HUD</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <canvas id="field"></canvas>
+    <div class="noise"></div>
+    <main class="shell">
+      <section class="topbar glass">
+        <div>
+          <div class="brand">FRIDAY</div>
+          <div class="subbrand">LOCAL INTELLIGENCE INTERFACE</div>
+        </div>
+        <div class="status-stack">
+          <div id="status" class="status online">ONLINE</div>
+          <div id="route" class="route">route: idle</div>
+        </div>
+      </section>
+
+      <section class="stage">
+        <aside class="rail left glass">
+          <h2>Component Matrix</h2>
+          <div id="meters"></div>
+          <h2>Processes</h2>
+          <div id="processes" class="processes"></div>
+        </aside>
+
+        <section class="core-wrap">
+          <div class="orb">
+            <div class="halo halo-a"></div>
+            <div class="halo halo-b"></div>
+            <div class="halo halo-c"></div>
+            <div class="liquid"></div>
+            <div class="orb-label">FRIDAY</div>
+          </div>
+
+          <div class="answer glass">
+            <div class="heard" id="heard">Awaiting command</div>
+            <div id="scanPanel" class="scan-panel hidden">
+              <div class="scan-ring"></div>
+              <div>
+                <div class="scan-title">ANALYSIS THREAD ACTIVE</div>
+                <div id="scanStage" class="scan-stage">routing</div>
+              </div>
+            </div>
+            <div class="reply" id="reply">Say something, type below, or open the evidence drawer after a web answer.</div>
+            <div id="evidenceCards" class="evidence-cards"></div>
+          </div>
+
+          <form id="commandForm" class="command glass">
+            <input id="commandInput" autocomplete="off" placeholder="Ask FRIDAY anything..." />
+            <button type="submit">SEND</button>
+            <button type="button" id="micButton">MIC</button>
+          </form>
+        </section>
+
+        <aside class="rail right glass">
+          <h2>Operations</h2>
+          <label class="toggle"><input id="speakToggle" type="checkbox" checked /> Piper voice</label>
+          <label class="toggle"><input id="debugToggle" type="checkbox" /> Debug trace</label>
+          <button id="evidenceButton" class="wide">Evidence</button>
+          <h2>Telemetry</h2>
+          <div id="telemetry" class="telemetry"></div>
+          <h2>Recent Signal</h2>
+          <div id="history" class="history"></div>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="evidenceDialog">
+      <div class="dialog-head">
+        <h2>Evidence</h2>
+        <button id="closeEvidence">CLOSE</button>
+      </div>
+      <pre id="evidenceText">No evidence yet.</pre>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
